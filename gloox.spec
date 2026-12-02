@@ -14,6 +14,7 @@ Summary:        C++ Jabber/XMPP library
 URL:            https://camaya.net/gloox/
 Source0:	http://camaya.net/download/%{name}-%{version}.tar.bz2
 Patch0:		gloox-compile.patch
+Patch1:		gloox-1.0.28-openssl4.patch
 License:        GPLv2+
 Group:          Networking/Remote access
 BuildRequires:	autoconf
