@@ -76,6 +76,8 @@ Headers for %{name} librairies.
 
 %prep
 %autosetup -p1
+# slibtool passes this flag through to the compiler, which rejects it.
+sed -i 's/-no-allow-shlib-undefined//' src/Makefile.am src/Makefile.in
 
 %build
 %{configure} \
@@ -84,12 +86,16 @@ Headers for %{name} librairies.
 %else
         --without-gnutls       \
 %endif
-        --enable-static
+        --enable-static \
+        --with-examples=no \
+        --with-tests=no
 
-%make_build
+# The generated libtool script embeds slibtool's stub ltmain.sh and exits 0
+# without linking. Drive the real implementation explicitly.
+%make_build LIBTOOL=slibtool
 
 %install
-%make_install
+%make_install LIBTOOL=slibtool
 
 %files -n %{lib_name}
 %doc AUTHORS COPYING 
