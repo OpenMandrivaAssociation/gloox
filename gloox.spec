@@ -6,6 +6,9 @@
 %define lib_name_d_s    %mklibname %{name} -d -s
 
 %bcond_with  gnutls
+# The LTO configure rewrite drops "sed -n" from libtool's symbol pipe,
+# and libgloox.la is never written. This also leaves -flto off.
+%define _disable_lto 1
 
 Name:           gloox
 Version:	1.0.28
